@@ -49,7 +49,8 @@ echo "## Patches"
 echo
 if [ -n "$repo" ] && base=$(gh api "repos/$repo/compare/master...$COMMIT" \
 		--jq '"\(.merge_base_commit.sha[0:12]) \(.merge_base_commit.commit.message | split("\n")[0])"' 2>/dev/null); then
-	echo "On top of upstream Wine at \`${base%% *}\` (${base#* }). Every commit not in upstream, oldest first;"
+	subject=${base#* }
+	echo "On top of upstream Wine at \`${base%% *}\` (${subject%.}). Every commit not in upstream, oldest first;"
 	echo "see [docs/patches.md](https://github.com/FaithLife-Community/wine-appimages/blob/main/docs/patches.md) for what each fixes and its upstream status."
 	echo
 	echo "| # | Commit | Change |"

@@ -57,7 +57,7 @@ with these DWORD values under `HKCU\Software\Wine\MediaFoundation`:
 
 ## Logos updates
 
-`wine --version` says `(oinos)` for these builds. They carry two installer fixes that
+`wine --version` says `(oinos)` for these builds. They carry three installer fixes that
 make Logos's own updates safe under Wine:
 
 - An update no longer deletes Logos's `Data` folder (the removal of the old version now
@@ -65,9 +65,14 @@ make Logos's own updates safe under Wine:
 - Custom actions named in `HKCU\Software\Wine\MSI\IgnoreFailedActions` (REG_MULTI_SZ,
   or REG_SZ separated by `;`) may fail without rolling the installation back. Logos
   needs `RegisterStubMsixPackage` listed: it registers an MSIX package, which Wine can't.
+- An update keeps Logos's installer record (its MSI upgrade code), so later updates and
+  Logos's own checks still find the installed version.
 
 OuDedetai sets this up and lets Logos update itself only when it sees an `(oinos)` Wine;
 with any other Wine it keeps suppressing Logos's application updates.
+
+Known issue: after an update, Logos's **Restart** closes Logos but doesn't open it again.
+Start Logos yourself; it runs the updated version.
 
 ## Search and indexing
 
