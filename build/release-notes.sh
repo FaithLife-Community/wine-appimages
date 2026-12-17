@@ -37,8 +37,10 @@ if [ -n "${SINCE:-}" ] && [ -n "$repo" ]; then
 	echo
 	echo "## Changes since ${prev} (\`${SINCE:0:9}\`)"
 	echo
-	gh api --paginate "repos/$repo/compare/$SINCE...$COMMIT?per_page=100" \
-		--jq '.commits[] | select(.parents | length == 1) | [.sha, (.commit.message | split("\n")[0])] | @tsv' |
+	# The compare API needs a full commit id (or a branch/tag), not an abbreviated one.
+	{ gh api --paginate "repos/$repo/compare/$SINCE...$COMMIT?per_page=100" \
+		--jq '.commits[] | select(.parents | length == 1) | [.sha, (.commit.message | split("\n")[0])] | @tsv' 2>/dev/null ||
+		echo "(Couldn't compare with ${SINCE}: give the full commit id.)" >&2; } |
 	awk -F'\t' -v url="https://github.com/$repo/commit/" '{
 		printf "- %s ([`%s`](%s%s))\n", $2, substr($1, 1, 9), url, $1
 	} END { if (NR == 0) print "- No Wine changes." }'

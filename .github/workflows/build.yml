@@ -52,7 +52,7 @@ on:
         default: ""
         required: false
       since:
-        description: "Optional Wine commit of the previous candidate; the notes then list the changes since it"
+        description: "Optional Wine commit (full 40-character id) of the previous build; the notes then list the changes since it"
         default: ""
         required: false
 
